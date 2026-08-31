@@ -129,80 +129,291 @@ createParticles();
 })();
 
 /* =========================================================
-   CONTACT FORM — VALIDATION + EMAIL
+   CONTACT FORM — DIRECT EMAIL
 ========================================================= */
+
 (function () {
+
     const form = document.getElementById('contactForm');
+
     const nameInput = document.getElementById('contactName');
     const emailInput = document.getElementById('contactEmail');
     const subjectInput = document.getElementById('contactSubject');
     const messageInput = document.getElementById('contactMessage');
+
     const submitBtn = document.getElementById('submitBtn');
+
     const toast = document.getElementById('formToast');
     const toastMsg = document.getElementById('toastMsg');
 
-    function showToast(msg, type) {
+
+    /* =========================
+       TOAST
+    ========================= */
+
+    function showToast(message, type) {
+
         toast.className = 'form-toast ' + type;
-        toastMsg.textContent = msg;
-        toast.querySelector('i').className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-times-circle';
+
+        toastMsg.textContent = message;
+
+        const icon = toast.querySelector('i');
+
+        if (type === 'success') {
+            icon.className = 'fas fa-check-circle';
+        } else {
+            icon.className = 'fas fa-times-circle';
+        }
+
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 5000);
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 5000);
     }
 
-    function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) }
+
+    /* =========================
+       EMAIL VALIDATION
+    ========================= */
+
+    function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+
+    /* =========================
+       FIELD STATE
+    ========================= */
 
     function setFieldState(groupId, state) {
-        const g = document.getElementById(groupId);
-        g.classList.remove('error', 'success');
-        if (state) g.classList.add(state);
+
+        const group = document.getElementById(groupId);
+
+        group.classList.remove('error', 'success');
+
+        if (state) {
+            group.classList.add(state);
+        }
     }
 
-    /* Real-time validation */
-    nameInput.addEventListener('input', () => { if (nameInput.value.trim()) setFieldState('nameGroup', 'success'); else setFieldState('nameGroup', '') });
-    emailInput.addEventListener('input', () => { if (validateEmail(emailInput.value.trim())) setFieldState('emailGroup', 'success'); else if (emailInput.value.trim()) setFieldState('emailGroup', 'error'); else setFieldState('emailGroup', '') });
-    subjectInput.addEventListener('input', () => { if (subjectInput.value.trim()) setFieldState('subjectGroup', 'success'); else setFieldState('subjectGroup', '') });
-    messageInput.addEventListener('input', () => { if (messageInput.value.trim()) setFieldState('messageGroup', 'success'); else setFieldState('messageGroup', '') });
 
-    form.addEventListener('submit', function (e) {
+    /* =========================
+       REAL-TIME VALIDATION
+    ========================= */
+
+    nameInput.addEventListener('input', () => {
+
+        if (nameInput.value.trim()) {
+            setFieldState('nameGroup', 'success');
+        } else {
+            setFieldState('nameGroup', '');
+        }
+
+    });
+
+
+    emailInput.addEventListener('input', () => {
+
+        const email = emailInput.value.trim();
+
+        if (validateEmail(email)) {
+            setFieldState('emailGroup', 'success');
+        } else if (email) {
+            setFieldState('emailGroup', 'error');
+        } else {
+            setFieldState('emailGroup', '');
+        }
+
+    });
+
+
+    subjectInput.addEventListener('input', () => {
+
+        if (subjectInput.value.trim()) {
+            setFieldState('subjectGroup', 'success');
+        } else {
+            setFieldState('subjectGroup', '');
+        }
+
+    });
+
+
+    messageInput.addEventListener('input', () => {
+
+        if (messageInput.value.trim()) {
+            setFieldState('messageGroup', 'success');
+        } else {
+            setFieldState('messageGroup', '');
+        }
+
+    });
+
+
+    /* =========================
+       SUBMIT
+    ========================= */
+
+    form.addEventListener('submit', async function (e) {
+
         e.preventDefault();
+
         let valid = true;
 
-        if (!nameInput.value.trim()) { setFieldState('nameGroup', 'error'); valid = false } else { setFieldState('nameGroup', 'success') }
-        if (!validateEmail(emailInput.value.trim())) { setFieldState('emailGroup', 'error'); valid = false } else { setFieldState('emailGroup', 'success') }
-        if (!subjectInput.value.trim()) { setFieldState('subjectGroup', 'error'); valid = false } else { setFieldState('subjectGroup', 'success') }
-        if (!messageInput.value.trim()) { setFieldState('messageGroup', 'error'); valid = false } else { setFieldState('messageGroup', 'success') }
+
+        /* Name */
+
+        if (!nameInput.value.trim()) {
+
+            setFieldState('nameGroup', 'error');
+
+            valid = false;
+
+        } else {
+
+            setFieldState('nameGroup', 'success');
+
+        }
+
+
+        /* Email */
+
+        if (!validateEmail(emailInput.value.trim())) {
+
+            setFieldState('emailGroup', 'error');
+
+            valid = false;
+
+        } else {
+
+            setFieldState('emailGroup', 'success');
+
+        }
+
+
+        /* Subject */
+
+        if (!subjectInput.value.trim()) {
+
+            setFieldState('subjectGroup', 'error');
+
+            valid = false;
+
+        } else {
+
+            setFieldState('subjectGroup', 'success');
+
+        }
+
+
+        /* Message */
+
+        if (!messageInput.value.trim()) {
+
+            setFieldState('messageGroup', 'error');
+
+            valid = false;
+
+        } else {
+
+            setFieldState('messageGroup', 'success');
+
+        }
+
+
+        /* Stop if invalid */
 
         if (!valid) {
-            showToast('Please fill in all fields correctly.', 'error-toast');
+
+            showToast(
+                'Please fill in all fields correctly.',
+                'error-toast'
+            );
+
             return;
         }
 
-        /* Disable button & show loading */
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-        /* Send via mailto (opens email client) */
-        const mailtoLink = 'mailto:morsalin7274@gmail.com'
-            + '?subject=' + encodeURIComponent(subjectInput.value.trim())
-            + '&body=' + encodeURIComponent(
-                'Name: ' + nameInput.value.trim() + '\n'
-                + 'Email: ' + emailInput.value.trim() + '\n\n'
-                + messageInput.value.trim()
+        /* =========================
+           LOADING
+        ========================= */
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+
+        try {
+
+            const formData = new FormData(form);
+
+            const response = await fetch(
+                form.action,
+                {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }
             );
 
-        /* Simulate sending delay then open mailto */
-        setTimeout(() => {
-            window.location.href = mailtoLink;
 
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
-            showToast("Message sent successfully! I'll get back to you soon.", 'success');
-            form.reset();
-            ['nameGroup', 'emailGroup', 'subjectGroup', 'messageGroup'].forEach(id => setFieldState(id, ''));
-        }, 1500);
+            /* =========================
+               SUCCESS
+            ========================= */
+
+            if (response.ok) {
+
+                showToast(
+                    "Message sent successfully! I'll get back to you soon.",
+                    'success'
+                );
+
+                form.reset();
+
+                [
+                    'nameGroup',
+                    'emailGroup',
+                    'subjectGroup',
+                    'messageGroup'
+                ].forEach(id => {
+                    setFieldState(id, '');
+                });
+
+
+            } else {
+
+                throw new Error('Message sending failed');
+
+            }
+
+
+        } catch (error) {
+
+            console.error('Form error:', error);
+
+            showToast(
+                'Unable to send message. Please try again.',
+                'error-toast'
+            );
+
+        }
+
+
+        /* =========================
+           RESTORE BUTTON
+        ========================= */
+
+        submitBtn.disabled = false;
+
+        submitBtn.innerHTML =
+            'Send Message <i class="fas fa-paper-plane"></i>';
+
     });
-})();
 
+})();
 /* =========================================================
    THEME SWITCHER
 ========================================================= */

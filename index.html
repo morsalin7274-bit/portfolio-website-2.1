@@ -40,7 +40,7 @@
                     <svg viewBox="0 0 513.64 513.64">
                         <path
                             d="M499.66,376.96l-71.68-71.68c-25.6-25.6-69.12-15.359-79.36,17.92c-7.68,23.041-33.28,35.841-56.32,30.72c-51.2-12.8-120.32-79.36-133.12-133.12c-7.68-23.041,7.68-48.641,30.72-56.32c33.28-10.24,43.52-53.76,17.92-79.36l-71.68-71.68c-20.48-17.92-51.2-17.92-69.12,0l-48.64,48.64c-48.64,51.2,5.12,186.88,125.44,307.2c120.32,120.32,256,176.641,307.2,125.44l48.64-48.64C517.581,425.6,517.581,394.88,499.66,376.96z" />
-                        </svg>
+                    </svg>
                     <span class="phone-text">+880 1792 066 307</span>
                     <!-- <span class="wa-badge">WhatsApp</span> -->
                 </a>
@@ -319,9 +319,8 @@
                         <h4>Analytics Dashboard</h4>
                     </div>
                 </div>
-                <div class="portfolio-item fade-up"><img
-                        src="./assets/e-com img.png"
-                        alt="Mobile App"><a href="https://luxury-pavlova-0d92f1.netlify.app"></a>
+                <div class="portfolio-item fade-up"><img src="./assets/e-com img.png" alt="Mobile App"><a
+                        href="https://luxury-pavlova-0d92f1.netlify.app"></a>
                     <div class="portfolio-overlay">
                         <div class="plus"><i class="fas fa-plus"></i></div>
                         <div class="tag">Agency web</div>
@@ -336,7 +335,7 @@
                         <div class="plus"><i class="fas fa-plus"></i></div>
                         <div class="tag">E-commerce</div>
                         <h4>Fashion Store</h4>
-                         <a href="https://mellifluous-chimera-093ab5.netlify.app/">Let's see</a>
+                        <a href="https://mellifluous-chimera-093ab5.netlify.app/">Let's see</a>
                     </div>
                 </div>
                 <div class="portfolio-item fade-up"><img
@@ -355,7 +354,7 @@
                         <div class="plus"><i class="fas fa-plus"></i></div>
                         <div class="tag">UI Design</div>
                         <h4>Design Workflow</h4>
-                        
+
                     </div>
                 </div>
                 <div class="portfolio-item fade-up"><img
@@ -365,7 +364,7 @@
                         <div class="plus"><i class="fas fa-plus"></i></div>
                         <div class="tag">Illustration</div>
                         <h4>Creative Illustration</h4>
-                         <a href="https://cheery-zabaione-b9f5f3.netlify.app/">Let's see</a>
+                        <a href="https://cheery-zabaione-b9f5f3.netlify.app/">Let's see</a>
                     </div>
                 </div>
             </div>
@@ -619,24 +618,25 @@
             <div class="contact-grid">
                 <div class="contact-form fade-up">
                     <h3>Just say Hello</h3>
-                    <form id="contactForm" novalidate>
+                    <form id="contactForm" action="https://formspree.io/f/maeyqzdo" method="POST" novalidate>
                         <div class="form-group" id="nameGroup">
-                            <input type="text" id="contactName" placeholder="Your Name" autocomplete="name">
+                            <input type="text" id="contactName" name="name" placeholder="Your Name" autocomplete="name">
                             <div class="error-msg"><i class="fas fa-exclamation-circle"></i><span>Please enter your
                                     name</span></div>
                         </div>
                         <div class="form-group" id="emailGroup">
-                            <input type="email" id="contactEmail" placeholder="Your Email" autocomplete="email">
+                            <input type="email" id="contactEmail" name="email" placeholder="Your Email"
+                                autocomplete="email">
                             <div class="error-msg"><i class="fas fa-exclamation-circle"></i><span>Please enter a valid
                                     email</span></div>
                         </div>
                         <div class="form-group" id="subjectGroup">
-                            <input type="text" id="contactSubject" placeholder="Your Subject">
+                            <input type="text" id="contactSubject" name="subject" placeholder="Your Subject">
                             <div class="error-msg"><i class="fas fa-exclamation-circle"></i><span>Please enter a
                                     subject</span></div>
                         </div>
                         <div class="form-group" id="messageGroup">
-                            <textarea id="contactMessage" placeholder="Your Message" rows="5"></textarea>
+                            <textarea id="contactMessage" name="message" placeholder="Your Message" rows="5"></textarea>
                             <div class="error-msg"><i class="fas fa-exclamation-circle"></i><span>Please enter your
                                     message</span></div>
                         </div>
