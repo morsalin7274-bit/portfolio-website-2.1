@@ -128,6 +128,267 @@ createParticles();
     startAutoPlay();
 })();
 
+
+
+
+
+// =========================
+//      BLOG JAVASCRIPT
+// =========================
+
+const blogs = {
+
+    1: {
+        title: "5 Essential Web Development Skills Every Beginner Should Learn",
+        meta: "By Morsalin | 01 Sep 2026",
+        image: "https://image.qwenlm.ai/public_source/1478c08c-98ea-4581-a00a-6404f163d4aa/1b65f6080-846b-42fe-a110-a29a3b5247ce.png",
+
+        article: `
+            <p>
+                Web development is one of the most valuable skills in today's
+                digital world. If you are just starting your journey,
+                learning the right skills can make your progress much easier.
+            </p>
+
+            <h3>1. HTML</h3>
+
+            <p>
+                HTML is the foundation of every website. It is used to create
+                the structure and content of web pages.
+            </p>
+
+            <h3>2. CSS</h3>
+
+            <p>
+                CSS allows developers to design beautiful and responsive
+                websites. You can control colors, layouts, spacing,
+                animations and much more.
+            </p>
+
+            <h3>3. JavaScript</h3>
+
+            <p>
+                JavaScript makes websites interactive. From buttons and
+                menus to complex web applications, JavaScript is an
+                essential skill for modern frontend development.
+            </p>
+
+            <h3>4. Responsive Design</h3>
+
+            <p>
+                A professional website should work properly on mobile,
+                tablet and desktop devices.
+            </p>
+
+            <h3>5. Git & GitHub</h3>
+
+            <p>
+                Git helps developers manage their code and GitHub makes it
+                easy to store, share and collaborate on projects.
+            </p>
+
+            <p>
+                Start with these fundamentals and build small projects.
+                Consistent practice is the fastest way to improve.
+            </p>
+        `
+    },
+
+
+
+    2: {
+        title: "Complete Roadmap to Learning JavaScript from HTML & CSS",
+        meta: "By Morsalin | 28 Aug 2026",
+        image: "https://image.qwenlm.ai/public_source/1478c08c-98ea-4581-a00a-6404f163d4aa/16bd34bf0-5747-4e2c-b1ab-2a406bc6160d.png",
+
+        article: `
+    < p >
+    After learning HTML and CSS, JavaScript is the next important
+            step for anyone who wants to become a modern frontend developer.
+        </p >
+
+        <p>
+            JavaScript allows you to create interactive, dynamic and
+            functional websites. However, beginners often feel confused
+            about what to learn first.
+        </p>
+
+        <h3>Step 1 — Learn JavaScript Basics</h3>
+
+        <p>
+            Start by learning the fundamental concepts of JavaScript.
+            These concepts will create a strong foundation for your
+            development journey.
+        </p>
+
+        <ul>
+            <li>Variables</li>
+            <li>Data Types</li>
+            <li>Operators</li>
+            <li>Conditions</li>
+            <li>Loops</li>
+        </ul>
+
+        <h3>Step 2 — Learn Functions</h3>
+
+        <p>
+            Functions are one of the most important concepts in JavaScript.
+            Learn how to create, call and reuse functions in your projects.
+        </p>
+
+        <h3>Step 3 — Learn Arrays and Objects</h3>
+
+        <p>
+            Arrays and objects are essential for working with and organizing
+            data in JavaScript applications.
+        </p>
+
+        <h3>Step 4 — Learn the DOM</h3>
+
+        <p>
+            The Document Object Model (DOM) allows JavaScript to interact
+            with HTML elements. You can change text, styles, images and
+            other elements dynamically.
+        </p>
+
+        <h3>Step 5 — Learn Events</h3>
+
+        <p>
+            Events allow your website to respond to user actions such as
+            clicks, typing, form submissions and mouse movements.
+        </p>
+
+        <h3>Step 6 — Build Small Projects</h3>
+
+        <p>
+            The best way to improve your JavaScript skills is by building
+            real projects.
+        </p>
+
+        <ul>
+            <li>Calculator</li>
+            <li>To-Do List App</li>
+            <li>Digital Clock</li>
+            <li>Weather App</li>
+            <li>Expense Tracker</li>
+        </ul>
+
+        <h3>Step 7 — Move to Advanced JavaScript</h3>
+
+        <p>
+            Once you understand the fundamentals, you can start learning
+            more advanced topics such as ES6, asynchronous JavaScript,
+            promises, fetch API, modules and APIs.
+        </p>
+
+        <h3>Final Advice</h3>
+
+        <p>
+            Don't try to learn everything at once. Focus on one concept,
+            practice it, and then use it in a small project.
+        </p>
+
+        <p>
+            Remember: <strong>Learn, Practice, Build and Repeat.</strong>
+            Consistent practice is the key to becoming a better JavaScript
+            developer.
+        </p>
+`
+    },
+
+
+
+
+    3: {
+        title: "How I Build Responsive Websites as a Beginner Developer",
+        meta: "By Morsalin | 20 Aug 2026",
+        image: "https://image.qwenlm.ai/public_source/1478c08c-98ea-4581-a00a-6404f163d4aa/14c3e27d5-87a9-469d-af46-ff2f5e42c452.png",
+
+        article: `
+            <p>
+                Responsive design means creating websites that look good
+                and work properly on different screen sizes.
+            </p>
+
+            <h3>Start With Mobile</h3>
+
+            <p>
+                I prefer thinking about the mobile layout first and then
+                expanding the design for tablets and desktops.
+            </p>
+
+            <h3>Use CSS Grid and Flexbox</h3>
+
+            <p>
+                Flexbox is excellent for one-dimensional layouts while CSS
+                Grid is useful for creating complex page structures.
+            </p>
+
+            <h3>Use Media Queries</h3>
+
+            <p>
+                Media queries allow the layout to change according to the
+                screen size.
+            </p>
+
+            <h3>Test Everything</h3>
+
+            <p>
+                Always test your website on mobile, tablet and desktop
+                screen sizes before publishing it.
+            </p>
+
+            <p>
+                Responsive design is not only about making a website smaller.
+                It is about creating a good experience for every user.
+            </p>
+        `
+    }
+
+};
+
+
+function openBlog(id) {
+
+    const blog = blogs[id];
+
+    if (!blog) return;
+
+    document.getElementById("modalTitle").textContent = blog.title;
+
+    document.getElementById("modalMeta").textContent = blog.meta;
+
+    document.getElementById("modalImage").src = blog.image;
+
+    document.getElementById("modalArticle").innerHTML = blog.article;
+
+    document.getElementById("blogModal").classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeBlog() {
+
+    document.getElementById("blogModal").classList.remove("active");
+
+    document.body.style.overflow = "";
+}
+
+
+/* ESC key দিয়ে Modal বন্ধ */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        closeBlog();
+    }
+
+});
+
+
+
+
 /* =========================================================
    CONTACT FORM — DIRECT EMAIL
 ========================================================= */
